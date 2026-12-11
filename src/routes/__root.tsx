@@ -69,25 +69,53 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   );
 }
 
+const siteUrl =
+  typeof import.meta.env["VITE_SITE_URL"] === "string"
+    ? import.meta.env["VITE_SITE_URL"].replace(/\/+$/, "")
+    : "";
+const ogImageUrl = siteUrl ? `${siteUrl}/og-image.jpg` : "/og-image.jpg";
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "theme-color", content: "#1c1b19" },
       { title: "Mira Sen — Photographer & Visual Storyteller" },
-      { name: "description", content: "Cinematic photography for the moments that stay. Weddings, editorial, fashion and destination stories." },
+      {
+        name: "description",
+        content:
+          "Cinematic photography for the moments that stay. Weddings, editorial, fashion and destination stories.",
+      },
       { name: "author", content: "Mira Sen" },
+      { property: "og:site_name", content: "Mira Sen" },
       { property: "og:title", content: "Mira Sen — Photographer & Visual Storyteller" },
       { property: "og:description", content: "Cinematic photography for the moments that stay." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: ogImageUrl },
+      {
+        property: "og:image:alt",
+        content: "Between earth and sea — editorial photography by Mira Sen",
+      },
+      ...(siteUrl ? [{ property: "og:url", content: `${siteUrl}/` }] : []),
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "Mira Sen — Photographer & Visual Storyteller" },
+      { name: "twitter:description", content: "Cinematic photography for the moments that stay." },
+      { name: "twitter:image", content: ogImageUrl },
+      {
+        name: "twitter:image:alt",
+        content: "Between earth and sea — editorial photography by Mira Sen",
+      },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon.ico", sizes: "any" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      ...(siteUrl ? [{ rel: "canonical", href: `${siteUrl}/` }] : []),
     ],
   }),
   shellComponent: RootShell,
